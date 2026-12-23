@@ -1,0 +1,58 @@
+{
+  "name": "raid-detector",
+  "version": "0.1.0",
+  "description": "Reconnaît un raid Discord (vague d'arrivées ou de messages) avec un petit réseau de neurones, en local",
+  "keywords": [
+    "discord",
+    "raid",
+    "moderation",
+    "antiraid"
+  ],
+  "author": "Slownover",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Slownover/raid-detector.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/index.js",
+    "dist/index.d.ts",
+    "dist/detector.js",
+    "dist/detector.d.ts",
+    "dist/features.js",
+    "dist/features.d.ts",
+    "dist/network.js",
+    "dist/network.d.ts",
+    "dist/similarity.js",
+    "dist/similarity.d.ts",
+    "dist/types.js",
+    "dist/types.d.ts",
+    "dist/window.js",
+    "dist/window.d.ts",
+    "models/raid.json"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "tsc && node --test \"dist/**/*.test.js\"",
+    "train": "tsc && node dist/train.js",
+    "evaluate": "tsc && node dist/evaluate.js",
+    "prepack": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
