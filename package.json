@@ -1,7 +1,7 @@
 {
   "name": "raid-detector",
   "version": "0.1.0",
-  "description": "Reconnaît un raid Discord (vague d'arrivées ou de messages) avec un petit réseau de neurones, en local",
+  "description": "Reconnaît un raid Discord (vague d'arrivées ou de messages) avec un petit modèle appris, en local",
   "keywords": [
     "discord",
     "raid",

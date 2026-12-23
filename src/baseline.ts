@@ -1,4 +1,4 @@
-// Les règles simples que le réseau doit battre : compter des arrivées ou des auteurs, avec une
+// Les règles simples que le modèle doit battre : compter des arrivées ou des auteurs, avec une
 // condition facultative. Le score est le compte ; l'évaluation choisit le seuil.
 import { within } from "./features.js";
 import type { Kind } from "./types.js";

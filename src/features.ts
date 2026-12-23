@@ -1,4 +1,4 @@
-// Ce que le réseau voit : des nombres tirés de la mémoire d'un serveur. Le même code sert à
+// Ce que le modèle voit : des nombres tirés de la mémoire d'un serveur. Le même code sert à
 // l'entraînement et au bot.
 import { DAY, type GuildWindow, HOUR, type Join, MINUTE, SECOND, type Sent } from "./window.js";
 

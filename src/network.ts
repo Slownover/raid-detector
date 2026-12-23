@@ -1,4 +1,5 @@
-// Petit réseau de neurones : couches denses, ReLU, une sortie entre 0 et 1. Calcul et
+// Réseau de neurones à couches denses (ReLU), une sortie entre 0 et 1. Sans couche cachée, c'est
+// le modèle livré : une somme pondérée des mesures (régression logistique). Calcul et
 // entraînement (Adam), sans bibliothèque.
 
 export interface Layer {
@@ -39,14 +40,14 @@ export function predict(network: Network, x: readonly number[]): number {
 }
 
 /**
- * Entraîne un réseau. Huit neurones cachés : avec 32 puis 16, il collait au simulateur et prenait
- * deux fois plus de moments normaux pour des raids (voir docs/modele.md).
+ * Entraîne un modèle. Sans couche cachée par défaut : un réseau ne voit pas plus de raids d'un type
+ * inconnu et donne plus de fausses alertes (voir docs/modele.md).
  * Même `random`, mêmes données : mêmes poids.
  */
 export function train(
   samples: readonly Sample[],
   random: () => number,
-  { hidden = [8], epochs = 5, rate = 0.002, decay = 1e-4, batch = 64 } = {},
+  { hidden = [] as number[], epochs = 5, rate = 0.002, decay = 1e-4, batch = 64 } = {},
 ): Network {
   const width = samples[0]!.x.length;
   const n = samples.length;

@@ -18,11 +18,11 @@ Trois séries de graines séparent ce qui est appris, ce qui règle les seuils e
 
 Un modèle mesuré sur le simulateur qui l'a formé se surestime. Des scénarios sont donc écrits à la main, en JSON, sans une ligne de code du simulateur :
 
-- `fixtures/scenarios` (16) : écrits **avant** le simulateur. Ils ont révélé un défaut, corrigé ensuite : le premier réseau prenait toute arrivée rapide pour un raid. Comme ils ont servi à corriger, ils ne sont plus une mesure neutre.
+- `fixtures/scenarios` (16) : écrits **avant** le simulateur. Ils ont révélé un défaut, corrigé ensuite : le premier modèle prenait toute arrivée rapide pour un raid. Comme ils ont servi à corriger, ils ne sont plus une mesure neutre.
 - `fixtures/final` (12) : le [jeu final](#le-jeu-final).
 
 La même personne a écrit les scénarios et le simulateur : l'indépendance reste partielle.
 
 ### Le jeu final
 
-Écrit avant cette correction, il n'a été ouvert qu'une fois, une fois le modèle choisi. **Ne règle rien en le regardant** : après un changement guidé par lui, il faut en écrire un nouveau.
+Écrit avant cette correction, il n'a été ouvert qu'une fois les deux finalistes fixés, un réseau et le modèle linéaire ; tous deux y donnent les mêmes réponses. Le linéaire a été choisi ensuite, sans autre réglage. **Ne règle rien en le regardant** : après un changement guidé par lui, il faut en écrire un nouveau.

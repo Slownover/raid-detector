@@ -1,5 +1,5 @@
-// pnpm evaluate : le réseau contre les règles simples, au même taux de fausses alertes. Il faut
-// avoir lancé pnpm train. Chaque famille de raids est jugée par un réseau qui ne l'a pas apprise.
+// pnpm evaluate : le modèle livré contre un réseau de neurones et des règles simples, au même taux de fausses alertes. Il faut
+// avoir lancé pnpm train. Chaque famille de raids est jugée par un modèle qui ne l'a pas apprise.
 import { readFileSync, writeFileSync } from "node:fs";
 import { CURRENT, RULES } from "./baseline.js";
 import type { Model } from "./detector.js";
@@ -11,6 +11,8 @@ import type { Kind } from "./types.js";
 
 const MONTHS = 100;
 const RAIDS = 60;
+/** Le réseau concurrent : plus grand, il est moins bon. */
+const HIDDEN = [8];
 const root = new URL("../", import.meta.url);
 type Part = { scorer: Scorer; threshold: number };
 type System = { name: string; parts: Part[] };
@@ -23,19 +25,19 @@ const lessons: Lesson[] = readFileSync(new URL("data/lessons.jsonl", root), "utf
 const startedAt = Date.now();
 const say = (text: string) => console.error(`[${Math.round((Date.now() - startedAt) / 1000)} s] ${text}`);
 
-const full = KINDS.map((k) => networkScorer(k, k, model[k].network));
+const straight = KINDS.map((k) => networkScorer(k, k, model[k].network));
 const blind = new Map(FAMILIES.map((family) => {
-  const networks = fit(lessons, { without: family });
+  const networks = fit(lessons, { without: family, hidden: HIDDEN });
   return [family, KINDS.map((k) => networkScorer(k, k, networks[k]))];
 }));
 const blindLinear = new Map(FAMILIES.map((family) => {
-  const networks = fit(lessons, { without: family, hidden: [], epochs: 5 });
+  const networks = fit(lessons, { without: family });
   return [family, KINDS.map((k) => networkScorer(k, k, networks[k]))];
 }));
-const linear = fit(lessons, { hidden: [] });
-const straight = KINDS.map((k) => networkScorer(k, k, linear[k]));
+const network = fit(lessons, { hidden: HIDDEN });
+const full = KINDS.map((k) => networkScorer(k, k, network[k]));
 const rules = RULES.map(ruleScorer);
-say("réseaux sans chaque famille entraînés");
+say("modèles sans chaque famille entraînés");
 
 // Les seuils de tous les concurrents, sur les mêmes mois calmes.
 const all = [...full, ...straight, ...rules, ...[...blind.values(), ...blindLinear.values()].flat()];

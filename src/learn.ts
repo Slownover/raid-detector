@@ -1,4 +1,4 @@
-// Des scénarios aux réseaux : choix des instants à apprendre, entraînement, seuils.
+// Des scénarios aux modèles : choix des instants à apprendre, entraînement, seuils.
 import { featuresOf, type Head, type Model } from "./detector.js";
 import { CalmScores, networkScorer, replay } from "./measure.js";
 import { type Network, predict, type Sample, train } from "./network.js";
@@ -8,7 +8,7 @@ import { within } from "./features.js";
 import { MINUTE } from "./window.js";
 
 export const KINDS = ["joins", "messages"] as const;
-/** Fausses alertes tolérées par serveur et par mois, pour chaque réseau. */
+/** Fausses alertes tolérées par serveur et par mois, pour chaque sorte de raid. */
 export const RAID_PER_MONTH = 0.25;
 export const DOUBT_PER_MONTH = 1;
 
@@ -74,7 +74,7 @@ export function lessonsOfMonth(scenario: Scenario, random: Random, hard?: Model)
     // Les messages sont nombreux et se suivent : un sur quatre suffit.
     if (kind === "messages" && turn++ % 4 !== 0) return;
     const x = featuresOf(window, kind);
-    // Sans réseau encore : l'activité au-dessus du rythme habituel.
+    // Sans modèle encore : l'activité au-dessus du rythme habituel.
     const rank = hard ? predict(hard[kind].network, x) : kind === "joins" ? x[4]! : x[7]! + x[4]!;
     found[kind].push({ x, rank });
   });

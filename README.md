@@ -1,6 +1,6 @@
 # raid-detector
 
-Reconnaît un raid sur un serveur Discord : une vague de comptes qui arrivent, ou des comptes qui spamment ensemble. Le modèle pèse 5 Ko et répond en moins d'une milliseconde, dans le processus du bot : pas de serveur, pas d'API, aucune dépendance.
+Reconnaît un raid sur un serveur Discord : une vague de comptes qui arrivent, ou des comptes qui spamment ensemble. Le modèle pèse moins de 2 Ko et répond en moins d'une milliseconde, dans le processus du bot : pas de serveur, pas d'API, aucune dépendance.
 
 > **À savoir avant de s'en servir.** Le modèle n'a appris que sur des serveurs **simulés** et n'a jamais été mesuré sur un vrai raid. Sers-t'en pour alerter un modérateur, pas pour bannir. Ses mesures et ses limites sont dans [docs/modele.md](docs/modele.md).
 

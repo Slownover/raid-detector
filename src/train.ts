@@ -21,7 +21,7 @@ const calm: Lesson[] = [];
 for (const month of calmMonths("learn", MONTHS)) calm.push(...lessonsOfMonth(month, random));
 say(`${calm.length} instants calmes`);
 
-// Second tour : les instants calmes que le premier réseau prend pour des raids.
+// Second tour : les instants calmes que le premier modèle prend pour des raids.
 const first = fit([...lessons, ...calm], { epochs: 5 });
 const rough = { joins: { network: first.joins, raid: 1, doubt: 1 }, messages: { network: first.messages, raid: 1, doubt: 1 } };
 for (const month of calmMonths("learn", MONTHS)) calm.push(...lessonsOfMonth(month, random, rough));
@@ -35,7 +35,7 @@ writeFileSync(
 );
 
 const networks = fit(lessons);
-say("réseaux entraînés");
+say("modèles entraînés");
 const model = tune(networks, calmMonths("tune", MONTHS));
 say(`seuils : ${KINDS.map((k) => `${k} ${model[k].raid.toFixed(3)} / ${model[k].doubt.toFixed(3)}`).join(", ")}`);
 
